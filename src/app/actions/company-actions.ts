@@ -40,17 +40,23 @@ export async function getCompany(id: string): Promise<Company | null> {
 }
 
 export async function createOrUpdateCompany(companyData: Partial<Company>) {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+        throw new Error("User must be logged in to create or update a company.");
+    }
+
     let logoToSave = companyData.logo;
 
     // Handle logo upload if it's a new base64 image
     if (logoToSave && logoToSave.startsWith('data:image')) {
         const { buffer, mimeType, extension } = dataUriToBuffer(logoToSave);
         const companyNameSlug = companyData.name?.toLowerCase().replace(/\s+/g, '_') || 'company';
-        const logoFileName = `${companyNameSlug}_logo_${Date.now()}.${extension}`;
+        const logoFileName = `logo_${Date.now()}.${extension}`;
+        const logoPath = `${companyNameSlug}/logos/${logoFileName}`;
         
         const { data: uploadData, error: uploadError } = await supabase.storage
-            .from('logos')
-            .upload(logoFileName, buffer, { contentType: mimeType, upsert: true });
+            .from('companies')
+            .upload(logoPath, buffer, { contentType: mimeType, upsert: true });
 
         if (uploadError) {
             console.error("Error uploading logo:", uploadError);
@@ -62,7 +68,7 @@ export async function createOrUpdateCompany(companyData: Partial<Company>) {
     }
 
     // Prepare data for saving. The logo field now contains either the new path or the existing path/URL.
-    const dataToSave = { ...companyData, logo: logoToSave };
+    const dataToSave = { ...companyData, logo: logoToSave, user_id: user.id };
 
     let error;
     let data;
@@ -114,7 +120,7 @@ export async function createOrUpdateCompany(companyData: Partial<Company>) {
     let finalLogoUrl = data.logo;
     if (data.logo && !data.logo.startsWith('http')) {
         const { data: signedUrlData, error: signedUrlError } = await supabase.storage
-            .from('logos')
+            .from('companies')
             .createSignedUrl(data.logo, 60 * 60); // 1-hour expiry
         
         if (signedUrlError) {

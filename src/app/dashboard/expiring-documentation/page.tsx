@@ -118,7 +118,9 @@ export default function ExpiringDocumentationPage() {
                         return (
                           <TableRow key={person.id} className={isExpired ? "bg-destructive/10" : "bg-yellow-100/50 dark:bg-yellow-900/20"}>
                               <TableCell className="font-medium flex items-center gap-2">
-                                  <AlertTriangle className={`h-5 w-5 ${isExpired ? 'text-destructive' : 'text-yellow-500'}`} title={isExpired ? "License Expired!" : "License expires soon!"} />
+                                  <span title={isExpired ? "License Expired!" : "License expires soon!"}>
+                                    <AlertTriangle className={`h-5 w-5 ${isExpired ? 'text-destructive' : 'text-yellow-500'}`} />
+                                  </span>
                                   {person.firstName} {person.lastName}
                               </TableCell>
                               <TableCell className="capitalize">{person.status}</TableCell>

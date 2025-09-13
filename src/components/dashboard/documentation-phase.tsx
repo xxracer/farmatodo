@@ -20,7 +20,7 @@ function buildCandidateProfile(candidate: ApplicationData | null): string {
   return `
     Name: ${candidate.firstName} ${candidate.lastName}
     Position Applying For: ${candidate.position}
-    Applying to: ${candidate.applyingFor.join(", ")}
+    Applying to: ${candidate.applyingFor ? candidate.applyingFor.join(", ") : 'N/A'}
     Education: College - ${candidate.education.college?.degree || 'N/A'}, High School - ${candidate.education.highSchool?.degree || 'N/A'}
     Key Skills: ${candidate.specializedSkills || 'N/A'}
   `;

@@ -11,6 +11,7 @@ export type RequiredDoc = z.infer<typeof requiredDocSchema>;
 
 export const companySchema = z.object({
   id: z.string().uuid(),
+  user_id: z.string().uuid().optional(),
   created_at: z.string().optional(),
   name: z.string().min(1, "Company name is required"),
   logo: z.string().nullable().optional(),

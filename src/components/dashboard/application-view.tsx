@@ -22,8 +22,8 @@ function formatDisplayDate(dateValue: any): string {
 }
 
 type DataRowProps = {
-    label: string;
-    value: React.ReactNode;
+    label:string;
+    value: any;
     isDate?: boolean;
 };
 
@@ -135,7 +135,7 @@ export function ApplicationView({ data }: { data: ApplicationData }) {
           <CardContent className="space-y-2">
             <DataRow label="Full Name" value={`${data.firstName} ${data.middleName || ''} ${data.lastName}`} />
             <DataRow label="Date of Application" value={data.date} isDate={true} />
-            <DataRow label="Applying For" value={data.applyingFor.join(", ")} />
+            <DataRow label="Applying For" value={data.applyingFor ? data.applyingFor.join(", ") : 'N/A'} />
           </CardContent>
         </Card>
 
@@ -168,7 +168,7 @@ export function ApplicationView({ data }: { data: ApplicationData }) {
         <Card>
           <CardHeader>
             <CardTitle className="font-headline">Education</CardTitle>
-          </Header>
+          </CardHeader>
           <CardContent>
             <EducationDetails title="College" education={data.education.college} />
             <EducationDetails title="Vo-Tech or Trade" education={data.education.voTech} />
@@ -180,7 +180,7 @@ export function ApplicationView({ data }: { data: ApplicationData }) {
         <Card>
           <CardHeader>
             <CardTitle className="font-headline">Employment History</CardTitle>
-          </Header>
+          </CardHeader>
           <CardContent>
             <EmploymentHistoryDetails history={data.employmentHistory} />
           </CardContent>

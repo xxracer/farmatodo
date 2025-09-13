@@ -58,7 +58,7 @@ export default function NewHiresPage() {
       description: `An email has been sent to ${candidate.firstName} with a link to renew their license documentation.`,
     });
 
-    const companyId = candidate.applyingFor[0]?.toLowerCase().replace(/\s+/g, '-') || 'default';
+    const companyId = candidate.applyingFor?.[0]?.toLowerCase().replace(/\s+/g, '-') || 'default';
     const renewalLink = `${window.location.origin}/documentation?company=${companyId}&candidateId=${candidate.id}`;
     navigator.clipboard.writeText(renewalLink);
     
@@ -120,11 +120,13 @@ export default function NewHiresPage() {
                         <TableRow key={candidate.id} className={rowClass}>
                             <TableCell className="font-medium flex items-center gap-2">
                                 {(isExpiring || isExpired) && (
-                                    <AlertTriangle className={`h-5 w-5 ${isExpired ? 'text-destructive' : 'text-yellow-500'}`} title={isExpired ? "License Expired!" : "License expires soon!"} />
+                                    <span title={isExpired ? "License Expired!" : "License expires soon!"}>
+                                        <AlertTriangle className={`h-5 w-5 ${isExpired ? 'text-destructive' : 'text-yellow-500'}`} />
+                                    </span>
                                 )}
                                 {candidate.firstName} {candidate.lastName}
                             </TableCell>
-                            <TableCell>{candidate.applyingFor.join(', ')}</TableCell>
+                            <TableCell>{candidate.applyingFor ? candidate.applyingFor.join(', ') : 'N/A'}</TableCell>
                             <TableCell>{appliedDate ? format(appliedDate, 'PPP') : 'N/A'}</TableCell>
                             <TableCell>{expiryDate ? format(expiryDate, 'PPP') : 'N/A'}</TableCell>
                             <TableCell className="text-right space-x-2">

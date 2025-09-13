@@ -50,7 +50,7 @@ export default function InterviewPreviewPage() {
         const firstCompany = companies[0];
         if (firstCompany.interviewImage) {
             const url = await getSignedUrl(firstCompany.interviewImage);
-            setInterviewImage(url);
+            setInterviewImage(url ?? null);
         }
       }
       setLoading(false);
