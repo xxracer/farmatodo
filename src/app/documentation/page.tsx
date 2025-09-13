@@ -108,7 +108,6 @@ function DocumentationPageContent() {
                     companyName={company?.name || ''} 
                     candidateId={candidateId} 
                     requiredDocs={requiredDocs}
-                    companyData={company} 
                 />
                 ) : (
                 <Card className="w-full max-w-lg mx-auto text-center">

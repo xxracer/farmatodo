@@ -83,7 +83,7 @@ export default function CandidatesPage() {
                         return (
                           <TableRow key={candidate.id}>
                               <TableCell className="font-medium">{candidate.firstName} {candidate.lastName}</TableCell>
-                              <TableCell>{candidate.applyingFor.join(', ')}</TableCell>
+                              <TableCell>{candidate.applyingFor ? candidate.applyingFor.join(', ') : 'N/A'}</TableCell>
                               <TableCell>{applicationDate ? format(applicationDate, 'PPP') : 'N/A'}</TableCell>
                               <TableCell className="text-right space-x-2">
                                 <CandidatesActions candidateId={candidate.id} />

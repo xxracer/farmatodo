@@ -80,7 +80,7 @@ export function AddLegacyEmployeeForm({ onEmployeeAdded }: { onEmployeeAdded: ()
             city: extractedData.city,
             state: extractedData.state,
             zipCode: extractedData.zipCode,
-            driversLicenseExpiration: isNaN(expirationDate.getTime()) ? null : expirationDate,
+            driversLicenseExpiration: isNaN(expirationDate.getTime()) ? undefined : expirationDate,
             date: hireDate, // Using 'date' field to store hire date as it's used elsewhere for hire/application date
             position: extractedData.position,
             homePhone: extractedData.homePhone,

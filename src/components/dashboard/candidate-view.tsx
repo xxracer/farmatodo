@@ -32,7 +32,7 @@ function CandidateDetails({ interviewCandidate }: { interviewCandidate: Applicat
         <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <h1 className="text-3xl font-headline font-bold text-foreground">
-                  New Candidate for {interviewCandidate.applyingFor.join(', ')}: {interviewCandidate.firstName} {interviewCandidate.lastName}
+                  New Candidate for {interviewCandidate.applyingFor ? interviewCandidate.applyingFor.join(', ') : 'N/A'}: {interviewCandidate.firstName} {interviewCandidate.lastName}
                 </h1>
                 <CopyApplicationLink />
             </div>
@@ -54,7 +54,7 @@ function CandidateDetails({ interviewCandidate }: { interviewCandidate: Applicat
                     />
                 </TabsContent>
                 <TabsContent value="documentation" className="mt-6">
-                    <DocumentationPhase candidateId={interviewCandidate.id} candidateProfile="" submittedDocuments={[]} />
+                    <DocumentationPhase candidateId={interviewCandidate.id} />
                 </TabsContent>
             </Tabs>
         </div>

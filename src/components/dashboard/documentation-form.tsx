@@ -86,7 +86,7 @@ export function DocumentationForm({ companyName, candidateId, requiredDocs }: { 
                 if (file instanceof File) {
                     // Use a more descriptive key for the backend
                     const key = doc.id === 'proofOfIdentity' ? 'idCard' : doc.id;
-                    documentsToUpload[key] = await fileToDataURL(file);
+                    documentsToUpload[key] = await fileToDataURL(file as File);
                 }
             }
 
@@ -163,7 +163,7 @@ export function DocumentationForm({ companyName, candidateId, requiredDocs }: { 
                                                 </FormControl>
                                                  {file instanceof File && (
                                                     <FormDescription className="flex items-center gap-2 pt-1">
-                                                       <FileText className="h-4 w-4 text-muted-foreground" /> {file.name}
+                                                       <FileText className="h-4 w-4 text-muted-foreground" /> {(file as any).name}
                                                     </FormDescription>
                                                  )}
                                                 <FormMessage />

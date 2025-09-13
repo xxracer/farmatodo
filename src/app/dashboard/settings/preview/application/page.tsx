@@ -2,6 +2,7 @@
 'use client';
 
 import { ApplicationForm } from "@/components/dashboard/application-form";
+import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
 import { getCompanies } from "@/app/actions/company-actions";
 import { Company } from "@/lib/company-schemas";

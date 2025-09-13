@@ -123,8 +123,8 @@ export const applicationSchema = z.object({
 
 
   // Certification
-  certification: z.literal(true, {
-    errorMap: () => ({ message: "You must certify to submit the application." }),
+  certification: z.boolean().refine(val => val === true, {
+    message: "You must certify to submit the application.",
   }),
   signature: z.string().min(1, "Signature is required"),
   status: z.enum(['candidate', 'interview', 'new-hire', 'employee']).optional(),
